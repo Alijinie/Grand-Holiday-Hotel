@@ -696,6 +696,21 @@
 
     <div id="tab-about" class="tab-content hidden">
       <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+        <figure class="bg-white rounded-[28px] sm:rounded-[32px] border border-black/5 native-shadow-lg overflow-hidden mb-6">
+          <div class="relative">
+            <img src="picture-web.jpg" alt="Director Phillip Twesigye awarding certificates of merit to apprenticeship trainees at Mbarara Grand Holiday Hotel" width="1600" height="1067" loading="lazy" decoding="async" class="w-full h-[240px] sm:h-[360px] lg:h-[480px] object-cover object-center" />
+            <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/35 to-transparent pointer-events-none"></div>
+            <span class="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-[10px] font-bold uppercase tracking-widest text-brand">
+              <i data-lucide="award" class="w-3.5 h-3.5 text-accent"></i> From the Hotel
+            </span>
+          </div>
+          <figcaption class="p-5 sm:p-6 flex items-start gap-3">
+            <span class="w-9 h-9 rounded-full bg-mist border border-line flex items-center justify-center shrink-0">
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-accent"></i>
+            </span>
+            <p id="about-hero-caption" class="text-[12.5px] sm:text-[13.5px] text-black/65 leading-relaxed">The Director; Grand Hospitality Services /Mbarara Grand Holiday Hotel  Mr. Phillip Twesigye (in green shirt) after awarding certificates of merit to 4 Apprenticeship Trainees who have completed their Industrial Skill Training and Practice at the hotel</p>
+          </figcaption>
+        </figure>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-7 space-y-6">
             <div class="bg-white rounded-3xl border border-black/5 native-shadow p-6 sm:p-8 space-y-4">
@@ -750,6 +765,7 @@
               <div class="text-[10px] uppercase tracking-widest font-bold text-accent">Gallery</div>
               <h3 class="font-serif text-[22px] font-bold">A Look Around</h3>
               <div class="grid grid-cols-2 gap-2">
+                <img src="picture-web.jpg" alt="Director awarding certificates of merit to apprenticeship trainees" width="1600" height="1067" class="w-full h-32 object-cover rounded-xl col-span-2" loading="lazy" decoding="async" />
                 <img src="15.png" alt="Hotel exterior" class="w-full h-28 object-cover rounded-xl" loading="lazy" />
                 <img src="14.png" alt="Hotel room" class="w-full h-28 object-cover rounded-xl" loading="lazy" />
                 <img src="cf.webp" alt="Conference space" class="w-full h-28 object-cover rounded-xl" loading="lazy" />
@@ -936,6 +952,7 @@
     ];
 
     const TAB_CAROUSEL_IMAGES = [
+      "picture-web.jpg",
       "single.jpg",
       "single2.jpg",
       "front.jpg",
@@ -1288,6 +1305,7 @@
         });
       }
       renderRooms(); renderBanners(); renderTabCarousels(); renderMenuCategories(); renderMenu(); setEventType("Wedding"); updateMenuOrder();
+      loadAboutHeroCaption();
       updateOccupancy();
       document.getElementById("check-in-date").addEventListener('change', onPageDateChange);
       document.getElementById("check-out-date").addEventListener('change', onPageDateChange);
@@ -1535,6 +1553,16 @@
         tab.appendChild(section);
       });
       lucide.createIcons();
+    }
+    async function loadAboutHeroCaption(){
+      const caption = document.getElementById("about-hero-caption");
+      if(!caption) return;
+      try {
+        const response = await fetch("caption.txt", { cache: "no-store" });
+        if(!response.ok) return;
+        const text = (await response.text()).trim();
+        if(text) caption.textContent = text;
+      } catch {}
     }
     function scrollBanners(dir){ const cont=document.getElementById("experience-slider"); cont.scrollBy({left: dir*400, behavior:'smooth'}); haptic(); }
 
